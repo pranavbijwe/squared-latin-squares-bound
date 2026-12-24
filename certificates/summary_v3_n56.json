@@ -1,0 +1,14 @@
+{
+ "n": 56,
+ "total": 79388,
+ "nosub": 0,
+ "triv_lo_cheap": 26497,
+ "triv_hi_cheap": 0,
+ "triv_lo_exact": 3,
+ "triv_hi_exact": 0,
+ "farkas": 46134,
+ "cert3": 6746,
+ "survivors": 8,
+ "done": true,
+ "time": 36.82
+}
