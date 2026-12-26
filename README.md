@@ -11,7 +11,7 @@ Complete machine-checked and dual-solver certified proof that **no squared Latin
 ## Verification Architecture (Zero Floating-Point Trust)
 
 1. **Zero-Mathlib Lean 4.37.1 Core Formalization ([`lean/FarrSquaredLatin.lean`](lean/FarrSquaredLatin.lean)):**
-   - Formally proves all **8** reduction and certificate-soundness theorems from first principles (`half_order_bound`, `row_sum_eq_n`, `col_sum_eq_n`, `sym_sum_eq_n`, `pairwise_at_most_one_family`, `farkas_soundness`, `farkas_3fam_soundness`, and partition validity).
+   - Formally proves all **8** reduction and certificate-soundness theorems from first principles (`half_order_bound`, `disjoint_blocks_sum_le`, `pairwise_at_most_one_family`, `row_sum_eq_n`, `col_sum_eq_n`, `sym_sum_eq_n`, `farkas_soundness`, and `farkas_3fam_soundness`).
    - Verified with Lean `4.37.1`: **`0 sorry`**, **`0 native_decide`**, **`0 custom axioms`** (depends strictly on `[propext, Classical.choice, Quot.sound]`, zero Mathlib imports).
 2. **Exact Pure-Integer Certificate Layer (677,595 of 677,708 Partitions):**
    - Independently enumerates all **677,708** half-order distinct-square partitions $`\sum k_i^2 = n^2`$ ($`1 \le k_i \le \lfloor n/2 \rfloor`$) for $`1 \le n \le 59`$ from scratch via two independent exact enumerators (bitmask DP + recursive DFS) with zero gaps or overlaps.
@@ -34,6 +34,11 @@ Complete machine-checked and dual-solver certified proof that **no squared Latin
 | 57 | 30 | 104.8 | 16.68 | 95.8 | 14.59 |
 | 58 | 11 | 22.3 | 7.78 | 7.3 | 3.95 |
 | 59 | 39 | 312.2 | 40.99 | 44.4 | 10.45 |
+
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/FarrSquaredLatin.lean`, zero Mathlib, 33 theorems including 8 main exported theorems):** first-principles definitions of `LatinSquare n`, `Subsquare L k`, `CellDisjoint`, and `SquaredPartition L k`, together with the half-order bound (`half_order_bound`: $`k < n \implies 2k \le n`$), disjoint-block sum bound (`disjoint_blocks_sum_le`: $`k_1 + k_2 \le n`$), 3-family pairwise exclusion (`no_row_and_col_overlap`, `no_row_and_sym_overlap`, `no_col_and_sym_overlap`, `pairwise_at_most_one_family`: $`b_R + b_C + b_Y \le 1`$), partition row/column/symbol sum identities (`row_sum_eq_n`, `col_sum_eq_n`, `sym_sum_eq_n`), 1-family integer Farkas soundness (`farkas_soundness`), and 3-family pairwise-capacity integer Farkas soundness (`farkas_3fam_soundness`).
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** enumerate the 677,708 half-order distinct-square partitions for $`1 \le n \le 59`$, does **not** replay the 677,595 concrete Farkas certificates in `certificates/*.jsonl.gz`, does **not** formally connect the concrete `cap(i, j)` cap-min tables or solver encodings to `SquaredPartition`, and does **not** certify the 113 survivor partitions ($`n = 48 \dots 59`$) inside Lean 4. Those steps are documented in [`PROOF_FARR.md`](PROOF_FARR.md) and verified outside Lean 4 by fresh dual partition enumerators and exact arbitrary-precision Python `int` Farkas replays ([`verify/verify_all.py`](verify/verify_all.py), [`verify/verify_farr_exact.py`](verify/verify_farr_exact.py)), plus dual exact solvers (OR-Tools CP-SAT and HiGHS MILP / Minicard / Gluecard4 in [`verify/solvers_v3.py`](verify/solvers_v3.py)) with 6 positive controls.
 
 ## Quick Independent Replay
 
